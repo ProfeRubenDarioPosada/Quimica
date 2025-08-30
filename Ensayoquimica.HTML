@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Química: El Universo Atómico</title>
+    <style>
+        /* --- Estilos Generales --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* --- Contenedor Principal --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Títulos y Texto --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 2.5em;
+        }
+
+        h2 {
+            color: #16a085;
+            border-bottom: 3px solid #1abc9c;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #2980b9;
+            font-size: 1.4em;
+        }
+
+        .author {
+            text-align: center;
+            font-weight: 600;
+            color: #7f8c8d;
+            margin-top: -15px;
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            font-size: 1.1em;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        /* --- Cuestionario Interactivo --- */
+        #quiz-form {
+            margin-top: 30px;
+        }
+
+        .question-block {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .question-block p {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-top: 0;
+        }
+
+        #quiz-form label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        #quiz-form input[type="text"] {
+            width: 150px;
+            padding: 8px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+        }
+
+        #quiz-form button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(45deg, #1abc9c, #16a085);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #quiz-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(22, 160, 133, 0.4);
+        }
+
+        /* --- Retroalimentación --- */
+        .feedback {
+            font-weight: 600;
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .correct {
+            color: #27ae60;
+            background-color: #eaf8f1;
+        }
+
+        .incorrect {
+            color: #c0392b;
+            background-color: #fbe9e7;
+        }
+        
+        #final-score {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>¡Bienvenidos al Universo Atómico! ⚛️ Descubre los Ladrillos de la Materia</h1>
+        <p class="author">Autor: Rubén Darío Posada</p>
+        <p class="intro">
+            ¿Alguna vez te has preguntado de qué está hecho todo lo que te rodea? ¿Tu celular, el aire que respiras, incluso tú? La respuesta es: ¡átomos! Piensa en ellos como los legos súper pequeños del universo. Cuando estos legos se unen, forman moléculas, ¡creando todo lo que conocemos!
+        </p>
+
+        <section>
+            <h2>a. El átomo, sus partes y cargas ⚛️</h2>
+            <p>
+                Imagina un durazno. Esa es nuestra analogía para un átomo. Está formado por tres partículas súper pequeñas llamadas <strong>partículas subatómicas</strong>:
+            </p>
+            
+            <ul>
+                <li><strong>Protones (+):</strong> Tienen carga eléctrica <strong>positiva</strong>. Se encuentran en el centro. En nuestro durazno, serían parte del hueso.</li>
+                <li><strong>Neutrones (n):</strong> No tienen carga, son <strong>neutros</strong>. ¡También viven en el hueso (núcleo) junto a los protones!</li>
+                <li><strong>Electrones (-):</strong> Tienen carga eléctrica <strong>negativa</strong> y son súper ligeros. Giran a toda velocidad alrededor del núcleo, como la pulpa jugosa del durazno.</li>
+            </ul>
+            <p>El centro del átomo, donde están los protones y neutrones, se llama <strong>núcleo atómico</strong>.</p>
+        </section>
+
+        <section>
+            <h2>b. Iones: Átomos con Actitud Eléctrica ⚡</h2>
+            <p>
+                Normalmente, un átomo tiene el mismo número de protones (+) que de electrones (-), por lo que es eléctricamente neutro. Pero a veces, un átomo puede ganar o perder electrones, ¡y es cuando se convierte en un <strong>ión</strong>!
+            </p>
+            [Image comparing a neutral atom, a cation, and an anion]
+            <h3>Cationes (¡Piensa en positivo!)</h3>
+            <p>
+                Un <strong>catión</strong> es un ion con carga <strong>positiva</strong>. Se forma cuando un átomo <strong>pierde</strong> uno o más electrones. Al perder cargas negativas, ¡las cargas positivas de los protones ganan! Por ejemplo, el sodio (Na) pierde un electrón para convertirse en Na⁺.
+            </p>
+            <h3>Aniones (¡Piensa en negativo!)</h3>
+            <p>
+                Un <strong>anión</strong> es un ion con carga <strong>negativa</strong>. Se forma cuando un átomo <strong>gana</strong> uno o más electrones. Al tener más electrones que protones, la carga total es negativa. Por ejemplo, el cloro (Cl) gana un electrón para convertirse en Cl⁻.
+            </p>
+        </section>
+
+        <section>
+            <h2>c. El Documento de identficación del Átomo: Número Atómico y Número Másico 🔢</h2>
+            <p>
+                Cada átomo tiene su propia "cédula de identidad" que lo hace único. Esta identidad se la dan dos números muy importantes:
+            </p>
+            <ul>
+                <li><strong>Número Atómico (Z):</strong> Es el número de <strong>protones</strong> en el núcleo. Este número NUNCA cambia para un elemento. Es lo que define si un átomo es de Hidrógeno (Z=1), Oxígeno (Z=8) o Hierro (Z=26).</li>
+                <li><strong>Número Másico (A):</strong> Es la suma de los <strong>protones y neutrones</strong> en el núcleo. Nos dice cuánto "pesa" el núcleo del átomo. Por lo tanto: <strong>A = Z + n</strong> (Número Másico = Protones + Neutrones).</li>
+            </ul>
+             <p>La <strong>Masa Atómica</strong> que ves en la tabla periódica es un promedio ponderado de las masas de todos los isótopos de un elemento, por eso suele tener decimales.</p>
+        </section>
+
+        <section>
+            <h2>d. Isótopos: ¡Hermanos, pero no gemelos! 👯</h2>
+            <p>
+                Los <strong>isótopos</strong> son átomos del <strong>mismo elemento</strong> (mismo número de protones, o sea, mismo Z), pero que tienen un <strong>número diferente de neutrones</strong>. Esto significa que tienen el mismo número atómico (Z) pero diferente número másico (A).
+            </p>
+            [Image showing the three isotopes of hydrogen]
+            <p>
+                El ejemplo más famoso es el Hidrógeno. Todos los átomos de Hidrógeno tienen 1 protón, pero pueden tener 0, 1 o 2 neutrones. ¡Son como tres hermanos con el mismo nombre pero diferente peso!
+            </p>
+        </section>
+        
+        <section>
+            <h2>e. Isóbaros: Primos lejanos con el mismo peso 💪</h2>
+            <p>
+                Los <strong>isóbaros</strong> son átomos de <strong>elementos diferentes</strong> (¡diferente Z!) que casualmente tienen el <strong>mismo número másico (A)</strong>. Es decir, la suma de sus protones y neutrones es la misma, aunque la cantidad de cada uno sea distinta. Por ejemplo, el Argón-40 (18 protones, 22 neutrones) y el Calcio-40 (20 protones, 20 neutrones) son isóbaros.
+            </p>
+        </section>
+
+        <section id="quiz">
+            <h2>¡Ponte a Prueba! Demuestra lo que Aprendiste 🧠</h2>
+            <form id="quiz-form" onsubmit="return false;">
+
+                <h3>Parte A: Selección Múltiple</h3>
+                
+                <div class="question-block">
+                    <p>1. ¿Qué partícula del átomo tiene carga negativa?</p>
+                    <label><input type="radio" name="q1" value="a"> Protón</label>
+                    <label><input type="radio" name="q1" value="b"> Neutrón</label>
+                    <label><input type="radio" name="q1" value="c"> Electrón</label>
+                    <label><input type="radio" name="q1" value="d"> Núcleo</label>
+                    <div class="feedback" id="feedback-q1"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>2. El centro de un átomo se llama...</p>
+                    <label><input type="radio" name="q2" value="a"> Electrón</label>
+                    <label><input type="radio" name="q2" value="b"> Núcleo atómico</label>
+                    <label><input type="radio" name="q2" value="c"> Neutrón</label>
+                    <label><input type="radio" name="q2" value="d"> Orbital</label>
+                    <div class="feedback" id="feedback-q2"></div>
+                </div>
+                
+                <div class="question-block">
+                    <p>3. Un átomo que ha perdido un electrón se convierte en un...</p>
+                    <label><input type="radio" name="q3" value="a"> Anión (negativo)</label>
+                    <label><input type="radio" name="q3" value="b"> Átomo neutro</label>
+                    <label><input type="radio" name="q3" value="c"> Catión (positivo)</label>
+                    <label><input type="radio" name="q3" value="d"> Isótopo</label>
+                    <div class="feedback" id="feedback-q3"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>4. El número atómico (Z) representa la cantidad de...</p>
+                    <label><input type="radio" name="q4" value="a"> Neutrones</label>
+                    <label><input type="radio" name="q4" value="b"> Electrones</label>
+                    <label><input type="radio" name="q4" value="c"> Protones</label>
+                    <label><input type="radio" name="q4" value="d"> Iones</label>
+                    <div class="feedback" id="feedback-q4"></div>
+                </div>
+                
+                <div class="question-block">
+                    <p>5. Los isótopos son átomos del mismo elemento con diferente número de...</p>
+                    <label><input type="radio" name="q5" value="a"> Protones</label>
+                    <label><input type="radio" name="q5" value="b"> Electrones</label>
+                    <label><input type="radio" name="q5" value="c"> Positrones</label>
+                    <label><input type="radio" name="q5" value="d"> Neutrones</label>
+                    <div class="feedback" id="feedback-q5"></div>
+                </div>
+
+                <h3>Parte B: Completar la Frase</h3>
+
+                <div class="question-block">
+                    <p>6. La partícula subatómica que no tiene carga eléctrica es el ___________.</p>
+                    <input type="text" id="fill-q1" data-answer="neutrón">
+                    <div class="feedback" id="feedback-fill-q1"></div>
+                </div>
+                
+                <div class="question-block">
+                    <p>7. La suma de protones y neutrones en el núcleo se llama número ___________.</p>
+                    <input type="text" id="fill-q2" data-answer="másico">
+                    <div class="feedback" id="feedback-fill-q2"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>8. Un átomo que gana electrones se convierte en un ion con carga ___________.</p>
+                    <input type="text" id="fill-q3" data-answer="negativa">
+                    <div class="feedback" id="feedback-fill-q3"></div>
+                </div>
+                
+                <div class="question-block">
+                    <p>9. Átomos de diferentes elementos con el mismo número de masa se llaman __________.</p>
+                    <input type="text" id="fill-q4" data-answer="isóbaros">
+                    <div class="feedback" id="feedback-fill-q4"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>10. La letra que representa el número atómico es la ____.</p>
+                    <input type="text" id="fill-q5" data-answer="z">
+                    <div class="feedback" id="feedback-fill-q5"></div>
+                </div>
+
+
+                <button type="button" onclick="checkAnswers()">¡Revisar Mis Respuestas!</button>
+                <div id="final-score"></div>
+            </form>
+        </section>
+
+    </div>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+            const totalQuestions = 10;
+
+            // --- Definición de Respuestas Correctas ---
+            const mcqAnswers = {
+                q1: 'c',
+                q2: 'b',
+                q3: 'c',
+                q4: 'c',
+                q5: 'd'
+            };
+
+            const fillAnswers = {
+                'fill-q1': 'neutrón',
+                'fill-q2': 'másico',
+                'fill-q3': 'negativa',
+                'fill-q4': 'isóbaros',
+                'fill-q5': 'z'
+            };
+            
+            // --- Verificación de Selección Múltiple ---
+            for (const question in mcqAnswers) {
+                const correctAnswer = mcqAnswers[question];
+                const feedbackEl = document.getElementById(`feedback-${question}`);
+                const userAnswer = document.querySelector(`input[name="${question}"]:checked`);
+
+                if (userAnswer) {
+                    if (userAnswer.value === correctAnswer) {
+                        feedbackEl.innerHTML = "✅ ¡Correcto! Muy bien.";
+                        feedbackEl.className = "feedback correct";
+                        score++;
+                    } else {
+                        feedbackEl.innerHTML = "❌ Respuesta incorrecta. ¡Sigue intentando!";
+                        feedbackEl.className = "feedback incorrect";
+                    }
+                } else {
+                    feedbackEl.innerHTML = "⚠️ ¡No has seleccionado una respuesta!";
+                    feedbackEl.className = "feedback incorrect";
+                }
+            }
+
+            // --- Verificación de Completar la Frase ---
+            for (const id in fillAnswers) {
+                const inputEl = document.getElementById(id);
+                const feedbackEl = document.getElementById(`feedback-${id}`);
+                const correctAnswer = fillAnswers[id];
+                const userAnswer = inputEl.value.trim().toLowerCase();
+
+                if (userAnswer === correctAnswer) {
+                    feedbackEl.innerHTML = "✅ ¡Correcto!";
+                    feedbackEl.className = "feedback correct";
+                    score++;
+                } else {
+                    feedbackEl.innerHTML = `❌ Incorrecto. La respuesta era "${correctAnswer}".`;
+                    feedbackEl.className = "feedback incorrect";
+                }
+            }
+
+            // --- Mostrar Puntuación Final ---
+            const finalScoreEl = document.getElementById('final-score');
+            let finalMessage = `Tu puntuación: ${score} / ${totalQuestions}. `;
+            
+            if (score === totalQuestions) {
+                finalMessage += "🎉 ¡Felicidades! ¡Eres un genio atómico! 🎉";
+                finalScoreEl.style.backgroundColor = "#eaf8f1";
+                finalScoreEl.style.color = "#27ae60";
+            } else if (score >= 7) {
+                finalMessage += "👍 ¡Excelente trabajo! Casi lo tienes dominado.";
+                finalScoreEl.style.backgroundColor = "#eaf8f1";
+                finalScoreEl.style.color = "#27ae60";
+            } else if (score >= 5) {
+                finalMessage += "😊 ¡Buen intento! Repasa un poco más los conceptos.";
+                finalScoreEl.style.backgroundColor = "#fff9e6";
+                finalScoreEl.style.color = "#f39c12";
+            } else {
+                finalMessage += "🤔 No te preocupes. ¡Repasar es la clave del éxito!";
+                finalScoreEl.style.backgroundColor = "#fbe9e7";
+                finalScoreEl.style.color = "#c0392b";
+            }
+            finalScoreEl.innerHTML = finalMessage;
+        }
+    </script>
+
+</body>
+</html>
